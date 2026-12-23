@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101B22">
+<title>MEEMA OS</title>
+
+<style>
+:root {
+  --bg: #101B22;
+  --panel: #20313A;
+  --accent: #38D9D0;
+  --white: #F4F8FA;
+  --muted: #AABBC2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  padding: 22px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.clock {
+  text-align: center;
+  padding: 65px 0 45px;
+}
+
+.time {
+  font-size: clamp(55px, 15vw, 85px);
+  font-weight: 300;
+  letter-spacing: -4px;
+}
+
+.date {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.greeting {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 27px 12px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+}
+
+.app-icon {
+  width: 61px;
+  height: 61px;
+  background: var(--panel);
+  border: 1px solid #304650;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  transition: .2s;
+}
+
+.app:active .app-icon {
+  transform: scale(.9);
+  background: #29464E;
+}
+
+.app-name {
+  font-size: 12px;
+  color: var(--white);
+}
+
+.space {
+  background: var(--panel);
+  border: 1px solid #304650;
+  padding: 20px;
+  border-radius: 22px;
+  margin-top: 38px;
+}
+
+.space h3 {
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 9px;
+  letter-spacing: 1px;
+}
+
+.space p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dock {
+  position: fixed;
+  bottom: 20px;
+  left: 18px;
+  right: 18px;
+  background: #20313A;
+  border: 1px solid #344B55;
+  border-radius: 25px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-around;
+  box-shadow: 0 10px 35px #0005;
+}
+
+.dock button {
+  background: transparent;
+  font-size: 25px;
+  padding: 4px;
+}
+
+.screen {
+  display: none;
+  padding-top: 35px;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.screen p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.back {
+  color: var(--accent);
+  background: transparent;
+  margin-bottom: 30px;
+}
+
+.panel {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 18px;
+  margin-top: 15px;
+}
+
+.panel h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.panel p {
+  font-size: 13px;
+}
+
+@media (min-width: 700px) {
+  body {
+    max-width: 600px;
+    margin: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">MEEMA<span>.</span></div>
+  <div class="status">● MEEMA EXPERIENCE</div>
+</header>
+
+<main id="home">
+
+  <section class="clock">
+    <div class="greeting">WELCOME TO YOUR SPACE</div>
+    <div class="time" id="time">09:41</div>
+    <div class="date" id="date">Loading date...</div>
+  </section>
+
+  <div class="section-title">YOUR APPLICATIONS</div>
+
+  <section class="apps">
+
+    <button class="app" onclick="openApp('Phone')">
+      <div class="app-icon">☎</div>
+      <span class="app-name">Phone</span>
+    </button>
+
+    <button class="app" onclick="openApp('MEEMA Chat')">
+      <div class="app-icon">✉</div>
+      <span class="app-name">Chat</span>
+    </button>
+
+    <button class="app" onclick="openApp('Camera')">
+      <div class="app-icon">◎</div>
+      <span class="app-name">Camera</span>
+    </button>
+
+    <button class="app" onclick="openApp('Gallery')">
+      <div class="app-icon">▧</div>
+      <span class="app-name">Gallery</span>
+    </button>
+
+    <button class="app" onclick="openApp('Music')">
+      <div class="app-icon">♫</div>
+      <span class="app-name">Music</span>
+    </button>
+
+    <button class="app" onclick="openApp('Files')">
+      <div class="app-icon">▰</div>
+      <span class="app-name">Files</span>
+    </button>
+
+    <button class="app" onclick="openApp('Calculator')">
+      <div class="app-icon">＋</div>
+      <span class="app-name">Calculator</span>
+    </button>
+
+    <button class="app" onclick="showScreen('settings')">
+      <div class="app-icon">⚙</div>
+      <span class="app-name">Settings</span>
+    </button>
+
+  </section>
+
+  <section class="space">
+    <h3>MEEMA SPACE</h3>
+    <p>
+      Your device. Your identity. Your experience.
+      Welcome to a new way of using your phone.
+    </p>
+  </section>
+
+</main>
+
+<section class="screen" id="appScreen">
+  <button class="back" onclick="showScreen('home')">← Back to Home</button>
+  <h2 id="appTitle">Application</h2>
+  <div class="panel">
+    <h3>MEEMA APPLICATION</h3>
+    <p>This application space is being developed as part of MEEMA OS.</p>
+  </div>
+</section>
+
+<section class="screen" id="settings">
+  <button class="back" onclick="showScreen('home')">← Back to Home</button>
+  <h2>MEEMA Settings</h2>
+  <p>Your experience, your control.</p>
+
+  <div class="panel">
+    <h3>◈ MEEMA Identity</h3>
+    <p>Personal profile and device identity.</p>
+  </div>
+
+  <div class="panel">
+    <h3>◉ Appearance Studio</h3>
+    <p>Customize the MEEMA visual experience.</p>
+  </div>
+
+  <div class="panel">
+    <h3>⌁ Device Intelligence</h3>
+    <p>Device information and system status.</p>
+  </div>
+
+  <div class="panel">
+    <h3>◇ Privacy Space</h3>
+    <p>Privacy and security controls.</p>
+  </div>
+
+  <div class="panel">
+    <h3>⚙ System Control</h3>
+    <p>MEEMA OS system preferences.</p>
+  </div>
+</section>
+
+<nav class="dock">
+  <button onclick="showScreen('home')">⌂</button>
+  <button onclick="openApp('MEEMA Chat')">✉</button>
+  <button onclick="openApp('Camera')">◎</button>
+  <button onclick="showScreen('settings')">⚙</button>
+</nav>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("time").textContent =
+    now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString([], {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+function showScreen(name) {
+  document.getElementById("home").style.display =
+    name === "home" ? "block" : "none";
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  if (name !== "home") {
+    document.getElementById(name === "settings" ?
+      "settings" : "appScreen").classList.add("active");
+  }
+}
+
+function openApp(name) {
+  document.getElementById("appTitle").textContent = name;
+  showScreen("appScreen");
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
