@@ -1,3 +1,4 @@
+
 package com.meema.os
 
 import android.app.Activity
@@ -9,7 +10,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.MotionEvent
-import android.view.View
 import android.widget.GridLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -79,8 +79,10 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(-1, 35)
         )
 
-        val clock = text("Welcome Home", 29f, white, true)
-        root.addView(clock, LinearLayout.LayoutParams(-1, 130))
+        root.addView(
+            text("Welcome Home", 29f, white, true),
+            LinearLayout.LayoutParams(-1, 130)
+        )
 
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -95,26 +97,27 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(-1, 45)
         )
 
-        root.addView(
-            card,
-            LinearLayout.LayoutParams(-1, 130)
-        )
+        root.addView(card, LinearLayout.LayoutParams(-1, 130))
 
         val bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
 
-        listOf("Phone", "Chat", "Camera", "Settings").forEach {
+        val shortcuts = listOf("Phone", "Chat", "Camera", "Settings")
+
+        shortcuts.forEach { appName ->
+
             val item = TextView(this).apply {
-                text = it
+                text = appName
                 textSize = 12f
                 setTextColor(white)
                 gravity = Gravity.CENTER
                 background = rounded(panel, 18f)
                 setPadding(8, 18, 8, 18)
+
                 setOnClickListener {
-                    openAppByName(it)
+                    openAppByName(appName)
                 }
             }
 
@@ -153,6 +156,7 @@ class MainActivity : Activity() {
         )
 
         val scroll = ScrollView(this)
+
         val grid = GridLayout(this).apply {
             columnCount = 4
             useDefaultMargins = true
@@ -165,10 +169,12 @@ class MainActivity : Activity() {
         }
 
         apps.forEach { app ->
+
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
                 setPadding(4, 12, 4, 12)
+
                 setOnClickListener {
                     launchApp(app)
                 }
@@ -179,16 +185,14 @@ class MainActivity : Activity() {
                 scaleType = ImageView.ScaleType.FIT_CENTER
             }
 
-            item.addView(
-                icon,
-                LinearLayout.LayoutParams(55, 55)
-            )
+            item.addView(icon, LinearLayout.LayoutParams(55, 55))
 
             val label = text(
                 app.loadLabel(packageManager).toString(),
                 11f,
                 white
             )
+
             label.maxLines = 2
 
             item.addView(
@@ -251,7 +255,11 @@ class MainActivity : Activity() {
         if (intent != null) {
             startActivity(intent)
         } else {
-            Toast.makeText(this, "Cannot open this app", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Cannot open this app",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -272,7 +280,6 @@ class MainActivity : Activity() {
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 startY = event.y
-                return
             }
 
             MotionEvent.ACTION_UP -> {
